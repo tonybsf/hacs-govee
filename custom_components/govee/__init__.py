@@ -1,5 +1,4 @@
 """The Govee integration."""
-import asyncio
 import logging
 
 from govee_api_laggat import Govee
@@ -8,7 +7,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_API_KEY
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import PlatformNotReady
+from homeassistant.exceptions import ConfigEntryNotReady
 
 from .const import DOMAIN
 from .learning_storage import GoveeLearningStorage
@@ -63,50 +62,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     # Verify that passed in configuration works
     _, err = await hub.get_devices()
     if err:
-        _LOGGER.warning("Could not connect to Govee API: %s", err)
-        await hub.rate_limit_delay()
-        await async_unload_entry(hass, entry)
-        raise PlatformNotReady()
+        # Don't sleep out a rate limit here - that would stall Home Assistant
+        # startup. ConfigEntryNotReady makes HA retry setup with backoff.
+        hass.data[DOMAIN].pop("hub", None)
+        await hub.close()
+        raise ConfigEntryNotReady(f"Could not connect to Govee API: {err}")
 
-    for component in PLATFORMS:
-        await hass.config_entries.async_forward_entry_setups(entry, [component])
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
     """Unload a config entry."""
-
-    unload_ok = all(
-        await asyncio.gather(
-            *[
-                _unload_component_entry(hass, entry, component)
-                for component in PLATFORMS
-            ]
-        )
-    )
-
+    unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
-        hub = hass.data[DOMAIN].pop("hub")
-        await hub.close()
-
+        hub = hass.data[DOMAIN].pop("hub", None)
+        if hub:
+            await hub.close()
     return unload_ok
-
-
-def _unload_component_entry(
-    hass: HomeAssistant, entry: ConfigEntry, component: str
-) -> bool:
-    """Unload an entry for a specific component."""
-    success = False
-    try:
-        success = hass.config_entries.async_forward_entry_unload(entry, component)
-    except ValueError:
-        # probably ValueError: Config entry was never loaded!
-        return success
-    except Exception as ex:
-        _LOGGER.warning(
-            "Continuing on exception when unloading %s component's entry: %s",
-            component,
-            ex,
-        )
-        return success
