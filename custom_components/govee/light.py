@@ -25,8 +25,8 @@ from .const import (
     CONF_USE_ASSUMED_STATE,
     COLOR_TEMP_KELVIN_MIN,
     COLOR_TEMP_KELVIN_MAX,
+    DEFAULT_POLL_INTERVAL,
 )
-
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -40,7 +40,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
     # refresh
     update_interval = timedelta(
-        seconds=options.get(CONF_DELAY, config.get(CONF_DELAY, 10))
+        seconds=options.get(CONF_DELAY, config.get(CONF_DELAY, DEFAULT_POLL_INTERVAL))
     )
     coordinator = GoveeDataUpdateCoordinator(
         hass, _LOGGER, update_interval=update_interval, config_entry=entry

@@ -14,6 +14,7 @@ from .const import (
     CONF_DISABLE_ATTRIBUTE_UPDATES,
     CONF_OFFLINE_IS_OFF,
     CONF_USE_ASSUMED_STATE,
+    DEFAULT_POLL_INTERVAL,
     DOMAIN,
 )
 
@@ -82,7 +83,9 @@ class GoveeFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_API_KEY): cv.string,
-                    vol.Optional(CONF_DELAY, default=10): cv.positive_int,
+                    vol.Optional(
+                        CONF_DELAY, default=DEFAULT_POLL_INTERVAL
+                    ): cv.positive_int,
                 }
             ),
             errors=errors,
@@ -150,9 +153,9 @@ class GoveeOptionsFlowHandler(config_entries.OptionsFlow):
                     "Wrong input format for validate_disabled_attribute_updates: %s",
                     govee_ex,
                 )
-                errors[
-                    CONF_DISABLE_ATTRIBUTE_UPDATES
-                ] = "disabled_attribute_updates_wrong"
+                errors[CONF_DISABLE_ATTRIBUTE_UPDATES] = (
+                    "disabled_attribute_updates_wrong"
+                )
 
             if not errors:
                 # update options flow values
@@ -171,7 +174,8 @@ class GoveeOptionsFlowHandler(config_entries.OptionsFlow):
                 vol.Optional(
                     CONF_DELAY,
                     default=self.config_entry.options.get(
-                        CONF_DELAY, self.config_entry.data.get(CONF_DELAY, 10)
+                        CONF_DELAY,
+                        self.config_entry.data.get(CONF_DELAY, DEFAULT_POLL_INTERVAL),
                     ),
                 ): cv.positive_int,
                 # to options flow

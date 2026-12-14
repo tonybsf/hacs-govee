@@ -1,4 +1,5 @@
 """The Govee integration."""
+
 from functools import partial
 import logging
 import ssl
@@ -64,9 +65,7 @@ async def _async_create_hub(hass: HomeAssistant, api_key: str) -> Govee:
         partial(ssl.create_default_context, cafile=certifi.where())
     )
     with patch.object(govee_api_module, "ssl", _PrebuiltSslContextModule(context)):
-        return await Govee.create(
-            api_key, learning_storage=GoveeLearningStorage(hass)
-        )
+        return await Govee.create(api_key, learning_storage=GoveeLearningStorage(hass))
 
 
 def is_online(online: bool):
