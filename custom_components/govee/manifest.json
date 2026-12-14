@@ -1,15 +1,15 @@
 {
   "domain": "govee",
-  "name": "Govee",
+  "name": "Govee (tonybsf dev)",
   "codeowners": ["@LaggAt"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/LaggAt/hacs-govee/blob/master/README.md",
+  "documentation": "https://github.com/tonybsf/hacs-govee/blob/tbdev/README.md",
   "homekit": {},
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/LaggAt/hacs-govee/issues",
+  "issue_tracker": "https://github.com/tonybsf/hacs-govee/issues",
   "requirements": ["govee-api-laggat==0.2.2", "dacite==1.8.0"],
   "ssdp": [],
-  "version": "2025.1.1",
+  "version": "2026.12.0.dev1",
   "zeroconf": []
 }

@@ -1,5 +1,5 @@
 {
-  "title": "Govee",
+  "title": "Govee (tonybsf dev)",
   "config": {
     "abort": {
       "already_configured": "Already configured. Only a single configuration possible."
@@ -15,7 +15,7 @@
           "delay": "Poll interval (seconds)"
         },
         "title": "",
-        "description": "Get your API Key from the Govee Home App. For Details see https://github.com/LaggAt/hacs-govee/blob/master/README.md"
+        "description": "Get your API Key from the Govee Home App. For Details see https://github.com/tonybsf/hacs-govee/blob/tbdev/README.md\n\nDevelopment build from tonybsf/hacs-govee (tbdev branch)."
       }
     }
   },
@@ -35,7 +35,7 @@
           "disable_attribute_updates": "DISABLE state updates. Space to disable. Read the README above!"
         },
         "title": "Options",
-        "description": "Configure the Govee integration. For Details see https://github.com/LaggAt/hacs-govee/blob/master/README.md"
+        "description": "Configure the Govee integration. For Details see https://github.com/tonybsf/hacs-govee/blob/tbdev/README.md\n\nDevelopment build from tonybsf/hacs-govee (tbdev branch)."
       }
     }
   }
