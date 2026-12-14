@@ -331,19 +331,19 @@ class GoveeLightEntity(LightEntity):
         return self._device.brightness + 1
 
     @property
-    def color_temp(self):
-        """Return the color_temp of the light."""
-        return self._device.color_temp
+    def color_temp_kelvin(self) -> int | None:
+        """Return the color temperature in Kelvin (Govee reports Kelvin natively)."""
+        return self._device.color_temp or None
 
     @property
-    def min_color_temp_kelvin(self):
-        """Return the coldest color_temp that this light supports."""
-        return COLOR_TEMP_KELVIN_MAX
-
-    @property
-    def max_color_temp_kelvin(self):
-        """Return the warmest color_temp that this light supports."""
+    def min_color_temp_kelvin(self) -> int:
+        """Return the warmest (lowest Kelvin) color temperature supported."""
         return COLOR_TEMP_KELVIN_MIN
+
+    @property
+    def max_color_temp_kelvin(self) -> int:
+        """Return the coldest (highest Kelvin) color temperature supported."""
+        return COLOR_TEMP_KELVIN_MAX
 
     @property
     def extra_state_attributes(self):
